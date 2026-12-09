@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin · Turizm darsligi audio</title>
+<style>
+:root{--bg:#f7f5f0;--s:#fff;--ink:#1d2430;--mu:#5d6675;--ln:#e2ddd2;--ac:#1f5f8b;--ai:#fff;--soft:#e3eef6;--bad:#b3261e;--good:#2e7d32}
+@media (prefers-color-scheme:dark){:root{--bg:#14181e;--s:#1c222a;--ink:#e7eaee;--mu:#9aa4b2;--ln:#2e3640;--ac:#6fb3e0;--ai:#0d1b26;--soft:#1d3142;--bad:#ff8a80;--good:#81c784}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.2rem;margin:0}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.card{background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:14px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{padding:7px 12px;border:1px solid var(--ln);border-radius:8px;background:var(--s);color:var(--ink);cursor:pointer}
+button.p{background:var(--ac);border-color:var(--ac);color:var(--ai);font-weight:600}
+button.d{color:var(--bad)}
+button:disabled{opacity:.5}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button[aria-pressed=true]{background:var(--ac);color:var(--ai);border-color:var(--ac)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+.row label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mu);gap:3px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stats div{background:var(--s);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-size:1.5rem}
+.stats span{font-size:.8rem;color:var(--mu)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:.75rem;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+td.code{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:.75rem;background:var(--soft)}
+.tag.bad{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.tag.good{background:transparent;border:1px solid var(--good);color:var(--good)}
+.acts{display:flex;gap:4px;flex-wrap:wrap}
+.acts button{padding:3px 8px;font-size:.8rem}
+.scroll{overflow-x:auto}
+.out{font-family:ui-monospace,Menlo,monospace;white-space:pre;background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:10px;max-height:260px;overflow:auto;margin-top:10px}
+.msg{min-height:1.2em;font-size:.9rem;margin-top:6px}
+.msg.bad{color:var(--bad)}
+#login{max-width:360px;margin:12vh auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <form id="login" class="card">
+    <h1>Admin panel</h1>
+    <p style="color:var(--mu);margin:6px 0 12px">Turizm sohasi uchun xitoy tili — audio kodlari</p>
+    <input id="pw" type="password" placeholder="Admin paroli" autocomplete="current-password" style="width:100%" required autofocus>
+    <button class="p" style="width:100%;margin-top:10px">Kirish</button>
+    <div class="msg bad" id="lm"></div>
+  </form>
+
+  <div id="main" hidden>
+    <header><h1>Audio kodlari · Admin</h1><button id="out">Chiqish</button></header>
+    <div class="stats" id="stats"></div>
+    <div class="tabs">
+      <button data-t="codes" aria-pressed="true">Kodlar</button>
+      <button data-t="new" aria-pressed="false">Yangi kod yaratish</button>
+      <button data-t="reqs" aria-pressed="false">So‘rovlar</button>
+      <button data-t="set" aria-pressed="false">To‘lov ma’lumoti</button>
+    </div>
+
+    <section id="t-codes" class="card">
+      <div class="row"><input id="q" placeholder="Kod yoki izoh bo‘yicha qidirish" style="flex:1;min-width:200px"><button id="qb">Qidirish</button><button id="csv">CSV yuklab olish</button></div>
+      <div class="scroll"><table><thead><tr><th>Kod</th><th>Turi</th><th>Izoh</th><th>Holati</th><th>Muddat</th><th>Qurilma</th><th>Amallar</th></tr></thead><tbody id="cl"></tbody></table></div>
+    </section>
+
+    <section id="t-new" class="card" hidden>
+      <div class="row">
+        <label>Nechta<input id="nc" type="number" min="1" max="500" value="10" style="width:90px"></label>
+        <label>Turi<select id="nk"><option value="kitob">Kitob kodi</option><option value="sinov">Bepul sinov</option><option value="obuna">Pullik obuna</option></select></label>
+        <label>Muddat<select id="nd"><option value="">Umrbod</option><option value="7">7 kun</option><option value="30">30 kun (1 oy)</option><option value="90">90 kun (3 oy)</option><option value="180">180 kun (6 oy)</option><option value="365" selected>365 kun (1 yil)</option><option value="x">Boshqa…</option></select></label>
+        <label id="ndxw" hidden>Kun<input id="ndx" type="number" min="1" style="width:90px"></label>
+        <label>Qurilmalar<input id="nm" type="number" min="1" max="20" value="3" style="width:80px"></label>
+        <label style="flex:1;min-width:180px">Izoh (masalan: 1-nashr, 1-partiya)<input id="nn" maxlength="200"></label>
+        <button class="p" id="nb">Yaratish</button>
+      </div>
+      <p style="color:var(--mu);font-size:.85rem;margin:10px 0 0">Muddat kod <b>birinchi marta kiritilgan kundan</b> boshlab hisoblanadi, shuning uchun kitob qancha vaqt do‘konda tursa ham kod “kuymaydi”.</p>
+      <div id="made" hidden><div class="out" id="mo"></div><div class="row" style="margin-top:8px"><button id="mcopy">Nusxa olish</button><button id="mcsv">CSV yuklab olish</button></div></div>
+    </section>
+
+    <section id="t-reqs" class="card" hidden>
+      <div class="scroll"><table><thead><tr><th>Sana</th><th>Ism</th><th>Aloqa</th><th>Kod</th><th>Nima uchun</th><th>Izoh</th><th>Holati</th><th>Amallar</th></tr></thead><tbody id="rl"></tbody></table></div>
+    </section>
+
+    <section id="t-set" class="card" hidden>
+      <label style="display:block;font-size:.85rem;color:var(--mu)">To‘lov ma’lumoti (kod yo‘q yoki muddati tugagan foydalanuvchiga ko‘rinadi)
+        <textarea id="sp" rows="6" style="width:100%;margin-top:4px" placeholder="Masalan: Karta 8600 **** **** 1234 (Ism Familiya). To‘lagach, chekni Telegramga yuboring."></textarea></label>
+      <div class="row" style="margin-top:8px">
+        <label style="flex:1">Narx<input id="sn" placeholder="Masalan: 1 yil — 50 000 so‘m"></label>
+        <label style="flex:1">Aloqa<input id="sc" placeholder="Masalan: @telegram yoki +998 ..."></label>
+        <button class="p" id="sb">Saqlash</button>
+      </div>
+      <div class="msg" id="sm"></div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  var API='https://tpxxsijbrgmtjjynzkqs.supabase.co/functions/v1/darslik';
+  var tok=sessionStorage.getItem('adm')||'';
+  var $=function(id){return document.getElementById(id)};
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fmt(c){return c&&c.length===11?c.slice(0,3)+'-'+c.slice(3,7)+'-'+c.slice(7):c}
+  function d(x){if(!x)return '';var t=new Date(x);return t.toLocaleDateString('uz-UZ')+' '+t.toLocaleTimeString('uz-UZ',{hour:'2-digit',minute:'2-digit'})}
+  function dd(x){return x?new Date(x).toLocaleDateString('uz-UZ'):''}
+  function api(b){
+    b.token=tok;
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})
+      .then(function(r){if(r.error==='ruxsat_yoq'){sessionStorage.removeItem('adm');location.reload()}return r})
+      .catch(function(){alert('Tarmoq xatosi');return {ok:false}});
+  }
+  function show(){ $('login').hidden=true; $('main').hidden=false; stats(); codes(); }
+  $('login').onsubmit=function(e){
+    e.preventDefault();
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'login',password:$('pw').value})})
+      .then(function(r){return r.json()}).then(function(r){
+        if(r.ok){tok=r.token;sessionStorage.setItem('adm',tok);show()}
+        else $('lm').textContent=r.error==='kop_urinish'?'Ko‘p urinish. 1 soatdan keyin.':'Parol noto‘g‘ri.';
+      });
+  };
+  $('out').onclick=function(){sessionStorage.removeItem('adm');location.reload()};
+  if(tok) show();
+
+  document.querySelectorAll('.tabs button').forEach(function(b){
+    b.onclick=function(){
+      document.querySelectorAll('.tabs button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+      ['codes','new','reqs','set'].forEach(function(t){$('t-'+t).hidden=t!==b.dataset.t});
+      if(b.dataset.t==='reqs') reqs();
+      if(b.dataset.t==='set') settings();
+      if(b.dataset.t==='codes') codes();
+    };
+  });
+
+  function stats(){
+    api({a:'stats'}).then(function(r){
+      if(!r.ok) return;
+      $('stats').innerHTML='<div><b>'+r.jami+'</b><span>Jami kodlar</span></div><div><b>'+r.faollashgan+'</b><span>Ishlatilgan</span></div><div><b>'+r.amalda+'</b><span>Hozir amalda</span></div><div><b>'+r.yangi_sorov+'</b><span>Yangi so‘rovlar</span></div>';
+    });
+  }
+  var KIND={kitob:'Kitob',sinov:'Sinov',obuna:'Obuna'};
+  function status(c){
+    if(!c.active) return '<span class="tag bad">O‘chirilgan</span>';
+    if(c.expires_at&&new Date(c.expires_at)<new Date()) return '<span class="tag bad">Muddati tugagan</span>';
+    if(!c.activated_at) return '<span class="tag">Ishlatilmagan</span>';
+    return '<span class="tag good">Faol</span>';
+  }
+  function term(c){
+    if(c.expires_at) return dd(c.expires_at)+' gacha';
+    if(c.duration_days) return c.duration_days+' kun (kiritilgandan)';
+    return 'Umrbod';
+  }
+  var rows=[];
+  function codes(){
+    api({a:'codes_list',q:$('q').value}).then(function(r){
+      if(!r.ok) return;
+      rows=r.rows;
+      $('cl').innerHTML=rows.length?rows.map(function(c){
+        return '<tr data-c="'+esc(c.code)+'"><td class="code">'+esc(fmt(c.code))+'</td><td>'+KIND[c.kind]+'</td><td>'+esc(c.note)+'</td><td>'+status(c)+'</td><td>'+esc(term(c))+'</td>'+
+          '<td>'+c.devices+' / '+c.max_devices+'</td><td><div class="acts">'+
+          '<button data-x="add" data-n="30">+30 kun</button><button data-x="add" data-n="365">+1 yil</button><button data-x="life">Umrbod</button>'+
+          '<button data-x="dev">Qurilmalar</button><button data-x="max">Limit</button><button data-x="note">Izoh</button>'+
+          '<button data-x="tog">'+(c.active?'O‘chirish':'Yoqish')+'</button><button data-x="del" class="d">Yo‘q qilish</button></div></td></tr>';
+      }).join(''):'<tr><td colspan="7" style="color:var(--mu)">Kod topilmadi</td></tr>';
+    });
+  }
+  $('qb').onclick=codes;
+  $('q').onkeydown=function(e){if(e.key==='Enter')codes()};
+  $('cl').onclick=function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var code=b.closest('tr').dataset.c, c=rows.filter(function(x){return x.code===code})[0], x=b.dataset.x, p;
+    if(x==='add') p=api({a:'code_update',code:code,add_days:+b.dataset.n});
+    if(x==='life'){if(!confirm(fmt(code)+' — umrbod qilinsinmi?'))return;p=api({a:'code_update',code:code,lifetime:true})}
+    if(x==='tog') p=api({a:'code_update',code:code,active:!c.active});
+    if(x==='max'){var m=prompt('Nechta qurilmada ishlasin?',c.max_devices);if(!m)return;p=api({a:'code_update',code:code,max_devices:+m})}
+    if(x==='note'){var n=prompt('Izoh (xaridor ismi, telefon…):',c.note||'');if(n===null)return;p=api({a:'code_update',code:code,note:n})}
+    if(x==='del'){if(!confirm(fmt(code)+' butunlay o‘chirilsinmi? Qaytarib bo‘lmaydi.'))return;p=api({a:'code_delete',code:code})}
+    if(x==='dev'){
+      api({a:'devices',code:code}).then(function(r){
+        var list=r.rows.map(function(v,i){return (i+1)+'. '+(v.label||'?')+' — birinchi: '+d(v.first_seen)+', oxirgi: '+d(v.last_seen)}).join('\n')||'Hali qurilma yo‘q.';
+        if(r.rows.length&&confirm(list+'\n\nBarcha qurilmalarni tozalaymi? (Foydalanuvchi keyin kodni qayta kiritadi)'))
+          api({a:'code_update',code:code,reset_devices:true}).then(function(){codes();stats()});
+        else if(!r.rows.length) alert(list);
+      });
+      return;
+    }
+    if(p) p.then(function(){codes();stats()});
+  };
+
+  function csv(list){
+    var lines=['kod,turi,muddat,qurilmalar,izoh,holati'];
+    list.forEach(function(c){lines.push([fmt(c.code),KIND[c.kind]||c.kind,term(c),c.max_devices,'"'+String(c.note||'').replace(/"/g,'""')+'"',c.active?'faol':'o‘chirilgan'].join(','))});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob(['﻿'+lines.join('\n')],{type:'text/csv'}));
+    a.download='audio_kodlar_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+  }
+  $('csv').onclick=function(){csv(rows)};
+
+  $('nd').onchange=function(){$('ndxw').hidden=$('nd').value!=='x'};
+  var made=[];
+  $('nb').onclick=function(){
+    var days=$('nd').value==='x'?$('ndx').value:$('nd').value;
+    if($('nd').value==='x'&&!(+days>0)){alert('Kun sonini kiriting');return}
+    $('nb').disabled=true;
+    api({a:'codes_create',count:+$('nc').value,kind:$('nk').value,days:days===''?null:+days,max_devices:+$('nm').value,note:$('nn').value}).then(function(r){
+      $('nb').disabled=false;
+      if(!r.ok){alert('Xato: '+r.error);return}
+      made=r.codes.map(function(c){return {code:c,kind:$('nk').value,duration_days:days===''?null:+days,max_devices:+$('nm').value,note:$('nn').value,active:true}});
+      $('mo').textContent=r.codes.map(fmt).join('\n');
+      $('made').hidden=false; stats();
+    });
+  };
+  $('mcopy').onclick=function(){navigator.clipboard.writeText($('mo').textContent).then(function(){$('mcopy').textContent='Nusxa olindi ✓'})};
+  $('mcsv').onclick=function(){csv(made)};
+
+  var RS={yangi:'Yangi',bajarildi:'Bajarildi',rad:'Rad etildi'};
+  function reqs(){
+    api({a:'requests_list'}).then(function(r){
+      if(!r.ok) return;
+      $('rl').innerHTML=r.rows.length?r.rows.map(function(q){
+        return '<tr data-id="'+q.id+'" data-c="'+esc(q.code||'')+'"><td>'+d(q.created_at)+'</td><td>'+esc(q.name)+'</td><td>'+esc(q.phone)+'</td><td class="code">'+esc(fmt(q.code||''))+'</td><td>'+esc(q.plan)+'</td><td>'+esc(q.comment)+'</td>'+
+          '<td><span class="tag'+(q.status==='yangi'?'':q.status==='bajarildi'?' good':' bad')+'">'+(RS[q.status]||esc(q.status))+'</span></td><td><div class="acts">'+
+          (q.code?'<button data-x="ext">Kodni uzaytirish</button>':'<button data-x="new">Yangi kod berish</button>')+
+          '<button data-x="done">Bajarildi</button><button data-x="rej" class="d">Rad</button></div></td></tr>';
+      }).join(''):'<tr><td colspan="8" style="color:var(--mu)">So‘rov yo‘q</td></tr>';
+    });
+  }
+  $('rl').onclick=function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var tr=b.closest('tr'), id=+tr.dataset.id, code=tr.dataset.c, x=b.dataset.x;
+    function mark(s){return api({a:'request_set',id:id,status:s}).then(function(){reqs();stats()})}
+    if(x==='done') mark('bajarildi');
+    if(x==='rej') mark('rad');
+    if(x==='ext'){
+      var n=prompt(fmt(code)+' — necha kunga uzaytiramiz?','365'); if(!n) return;
+      api({a:'code_update',code:code,add_days:+n}).then(function(r){if(r.ok){alert('Uzaytirildi: '+dd(r.row.expires_at)+' gacha');mark('bajarildi')}else alert('Xato: '+r.error)});
+    }
+    if(x==='new'){
+      var k=prompt('Necha kunlik obuna? (bo‘sh = umrbod)','365'); if(k===null) return;
+      var who=tr.children[1].textContent+' '+tr.children[2].textContent;
+      api({a:'codes_create',count:1,kind:'obuna',days:k===''?null:+k,max_devices:3,note:who}).then(function(r){
+        if(r.ok){prompt('Yangi kod (nusxa olib, xaridorga yuboring):',fmt(r.codes[0]));mark('bajarildi')}
+      });
+    }
+  };
+
+  function settings(){
+    api({a:'settings_get'}).then(function(r){if(r.ok){$('sp').value=r.pay_text||'';$('sn').value=r.obuna_narx||'';$('sc').value=r.contact||''}});
+  }
+  $('sb').onclick=function(){
+    api({a:'settings_set',pay_text:$('sp').value,obuna_narx:$('sn').value,contact:$('sc').value}).then(function(r){$('sm').textContent=r.ok?'Saqlandi ✓':'Xato'});
+  };
+})();
+</script>
+</body>
+</html>

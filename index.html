@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turizm sohasi uchun xitoy tili — audio</title>
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --ink:#1d2430; --muted:#5d6675; --line:#e2ddd2;
+  --accent:#1f5f8b; --accent-ink:#ffffff; --accent-soft:#e3eef6; --mark:#fff3b0; --warn:#9a4b00;
+  --zh:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;
+  --text:Georgia,"Noto Serif","Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14181e; --surface:#1c222a; --ink:#e7eaee; --muted:#9aa4b2; --line:#2e3640;
+  --accent:#6fb3e0; --accent-ink:#0d1b26; --accent-soft:#1d3142; --mark:#5a4b12; --warn:#f0a35a;}}
+:root[data-theme="dark"]{
+  --bg:#14181e; --surface:#1c222a; --ink:#e7eaee; --muted:#9aa4b2; --line:#2e3640;
+  --accent:#6fb3e0; --accent-ink:#0d1b26; --accent-soft:#1d3142; --mark:#5a4b12; --warn:#f0a35a;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);line-height:1.55}
+a{color:var(--accent)}
+[lang="zh"],.lzh{font-family:var(--zh)}
+.track{font-family:var(--ui);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0 16px}
+.track-label{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.track audio{width:100%;display:block}
+.missing{margin-top:6px;font-size:.88rem;color:var(--warn)}
+
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);margin-bottom:22px}
+.brand b{color:var(--ink)}
+.brand a{text-decoration:none;white-space:nowrap}
+.mod{font-size:.8rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+h1{margin:6px 0 2px;line-height:1.2}
+h1 .n{display:block;font-size:1rem;color:var(--muted);font-weight:600}
+h1 .zh{display:block;font-family:var(--zh);font-size:2rem;font-weight:700}
+.uz{font-size:1.15rem;color:var(--muted);margin:2px 0 18px}
+.speed{display:flex;gap:6px;margin-top:8px}
+.speed button{font:inherit;font-size:.82rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}
+.speed button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.read{display:block;text-align:center;margin:18px 0;padding:12px;border-radius:12px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600}
+.pn{display:flex;justify-content:space-between;gap:10px}
+.pn a{flex:1;text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);font-size:.9rem;color:var(--ink)}
+.pn a.next{text-align:right}
+.pn small{display:block;color:var(--muted)}
+.list h2{font-size:1rem;margin:22px 0 8px;color:var(--accent)}
+.list a{display:flex;gap:12px;align-items:baseline;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0}
+.list a .k{min-width:2.2em;font-weight:700;color:var(--accent)}
+.list a .z{font-family:var(--zh)}
+.list a .u{color:var(--muted);font-size:.9rem;display:block}
+.err{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+
+.voice{display:flex;max-height:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.voice .lbl{font-size:.85rem;font-weight:600;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:.92rem;border:0;background:transparent;color:var(--ink);padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.tx{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-family:var(--zh);font-size:1.12rem;line-height:1.9}
+.tx p{margin:0 0 6px}
+.tx .dl p{display:flex;gap:8px}
+.tx .dl p span.i{flex:none;min-width:1.6em;font-family:var(--ui);font-size:.8rem;color:var(--muted);padding-top:.35em}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.words span{background:var(--accent-soft);border-radius:8px;padding:2px 10px}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:4px 10px;width:100%;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.ctl .lbl{font-size:.82rem}
+.ctl input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.ctl output{font-variant-numeric:tabular-nums;font-weight:700;min-width:3.6em;text-align:right;font-size:.95rem}
+.pre{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.pre button{font:inherit;font-size:.8rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}
+.pre button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pm{font:inherit;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1rem;line-height:1}
+.ctl .row{display:flex;align-items:center;gap:6px}
+.tg{font:inherit;font-size:.8rem;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;margin-top:8px}
+
+.lock{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:6px 0 16px}
+.lock h2{margin:0 0 6px;font-size:1.15rem}
+.lock p{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.lock input,.lock textarea,.lock select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-bottom:8px}
+.lock input.code{font-family:ui-monospace,Menlo,monospace;font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:block;width:100%;font:inherit;font-weight:600;padding:11px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);margin-top:8px}
+.btn[disabled]{opacity:.6}
+.msg{font-size:.9rem;margin-top:8px;min-height:1.2em}
+.msg.bad{color:var(--warn)} .msg.good{color:#2e7d32}
+.pay{white-space:pre-wrap;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.93rem}
+.acct{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);margin:-4px 0 12px}
+.acct button{font:inherit;font-size:.82rem;background:none;border:0;color:var(--accent);cursor:pointer;padding:0}
+.loading{color:var(--muted);padding:20px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span><b>Turizm sohasi uchun xitoy tili</b> · audio</span><a href="index.html">Barcha darslar</a></div>
+  <div id="app"></div>
+</div>
+<script>
+var DATA={"modules":[{"roman":"I","name":"Turizm xizmati asoslari"},{"roman":"II","name":"Toshkent va Samarqand"},{"roman":"III","name":"Buxoro, Xorazm va Qoraqalpog‘iston"},{"roman":"IV","name":"Hududlar, oshxona va hunarmandchilik"},{"roman":"V","name":"Kasbiy ko‘nikmalar"}],"lessons":[{"n":1,"zh":"机场接机","uz":"Aeroportda kutib olish","module":"I","m3":"Gid matni"},{"n":2,"zh":"入住酒店","uz":"Mehmonxonaga joylashish","module":"I","m3":"Gid matni"},{"n":3,"zh":"认识乌兹别克斯坦","uz":"O‘zbekiston bilan tanishuv","module":"I","m3":"Gid matni"},{"n":4,"zh":"旅行社与旅游线路","uz":"Turoperatorda: tur paketi va narx","module":"I","m3":"Taqdimot matni"},{"n":5,"zh":"签证、入境与海关","uz":"Viza, chegaradan o‘tish va bojxona","module":"I","m3":"Gid matni"},{"n":6,"zh":"日程安排","uz":"Kunlik dastur va vaqtni rejalashtirish","module":"I","m3":"Gid matni"},{"n":7,"zh":"天气与季节","uz":"Ob-havo, fasllar va kiyinish","module":"I","m3":"Gid matni"},{"n":8,"zh":"电话卡与上网","uz":"Aloqa: SIM-karta, internet va ilovalar","module":"I","m3":"Gid matni"},{"n":9,"zh":"换钱与付款","uz":"Bank, valyuta va to‘lovlar","module":"I","m3":"Gid matni"},{"n":10,"zh":"酒店服务问题","uz":"Mehmonxonadagi muammolarni hal qilish","module":"I","m3":"Gid matni"},{"n":11,"zh":"塔什干一日游","uz":"Toshkent bo‘ylab ekskursiya","module":"II","m3":"Gid matni"},{"n":12,"zh":"参观博物馆","uz":"Muzeyda ekskursiya","module":"II","m3":"Gid matni"},{"n":13,"zh":"撒马尔罕：雷吉斯坦广场","uz":"Samarqand: Registon maydoni","module":"II","m3":"Gid matni"},{"n":14,"zh":"帖木儿时代的建筑","uz":"Go‘ri Amir, Bibixonim va Shohi Zinda","module":"II","m3":"Gid matni"},{"n":15,"zh":"兀鲁伯天文台与丝绸之路","uz":"Ulug‘bek rasadxonasi va Ipak yo‘li","module":"II","m3":"Gid matni"},{"n":16,"zh":"沙赫里萨布兹：帖木儿的故乡","uz":"Shahrisabz: Amir Temur vatani","module":"II","m3":"Gid matni"},{"n":17,"zh":"朝圣旅游：布哈里陵园与纳克什班迪陵园","uz":"Ziyorat turizmi: Imom Buxoriy va Bahouddin Naqshband","module":"II","m3":"Gid matni"},{"n":18,"zh":"做客：走进乌兹别克家庭","uz":"Mehmondorchilik: o‘zbek xonadoniga tashrif","module":"II","m3":"Gid matni"},{"n":19,"zh":"布哈拉古城","uz":"Buxoro: Labi hovuz va eski shahar","module":"III","m3":"Gid matni"},{"n":20,"zh":"阿尔克城堡与卡扬宣礼塔","uz":"Buxoro: Ark qal’asi va Minorai Kalon","module":"III","m3":"Gid matni"},{"n":21,"zh":"沙漠之旅：艾达尔湖与毡房营地","uz":"Cho‘l safari: Aydarko‘l va o‘tov lageri","module":"III","m3":"Gid matni"},{"n":22,"zh":"希瓦：伊钦·卡拉内城","uz":"Xiva: Ichan qal’a","module":"III","m3":"Gid matni"},{"n":23,"zh":"古代花剌子模的城堡","uz":"Qadimgi Xorazm qal’alari (Ellik qal’a)","module":"III","m3":"Gid matni"},{"n":24,"zh":"努库斯与咸海","uz":"Qoraqalpog‘iston: Nukus, Savitskiy muzeyi va Orol","module":"III","m3":"Gid matni"},{"n":25,"zh":"乌兹别克音乐与舞蹈","uz":"Milliy musiqa va raqs: Shashmaqom va Lazgi","module":"III","m3":"Gid matni"},{"n":26,"zh":"纳吾肉孜节与民族节日","uz":"Navro‘z va milliy bayramlar","module":"III","m3":"Gid matni"},{"n":27,"zh":"费尔干纳盆地","uz":"Farg‘ona vodiysi: Marg‘ilon, Rishton va Qo‘qon","module":"IV","m3":"Gid matni"},{"n":28,"zh":"铁尔梅兹：佛教遗址","uz":"Termiz: buddizm merosi","module":"IV","m3":"Gid matni"},{"n":29,"zh":"山区与生态旅游：奇姆甘与恰尔瓦克","uz":"Tog‘ va ekoturizm: Chimyon va Chorvoq","module":"IV","m3":"Gid matni"},{"n":30,"zh":"乌兹别克美食","uz":"O‘zbek oshxonasi","module":"IV","m3":"Gid matni"},{"n":31,"zh":"逛巴扎买纪念品","uz":"Bozorda xarid va hunarmandchilik","module":"IV","m3":"Gid matni"},{"n":32,"zh":"导游的职业道德","uz":"Gid odob-axloqi va guruh bilan ishlash","module":"V","m3":"Gid matni"},{"n":33,"zh":"看病与旅游保险","uz":"Tibbiy yordam va sug‘urta","module":"V","m3":"Gid matni"},{"n":34,"zh":"航班延误与行李丢失","uz":"Aviareys kechikishi va yo‘qolgan bagaj","module":"V","m3":"Gid matni"},{"n":35,"zh":"旅游文本的翻译","uz":"Turistik matnlarni tarjima qilish","module":"V","m3":"Nazariy matn"},{"n":36,"zh":"商务旅游与代表团接待","uz":"Ishbilarmonlik turizmi va delegatsiya qabuli","module":"V","m3":"Namunaviy nutq"},{"n":37,"zh":"商务谈判中的口译","uz":"Muzokaralarda tarjimonlik","module":"V","m3":"Nazariy matn"},{"n":38,"zh":"中乌合作与友谊","uz":"O‘zbekiston–Xitoy hamkorligi va do‘stligi","module":"V","m3":"Gid matni"},{"n":39,"zh":"面向中国市场的旅游营销","uz":"Xitoy bozori uchun turizm marketingi","module":"V","m3":"Nazariy matn"},{"n":40,"zh":"交通、突发情况与送别","uz":"Transport, kutilmagan holatlar va xayrlashuv","module":"V","m3":"Gid matni (A va B)"}]};
+(function(){
+  var API='https://tpxxsijbrgmtjjynzkqs.supabase.co/functions/v1/darslik';
+  var app=document.getElementById('app');
+  var L=DATA.lessons, M={}; DATA.modules.forEach(function(m){M[m.roman]=m.name});
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function pad(n){return n<10?'0'+n:''+n}
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+  function norm(c){return String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
+  function fmt(c){c=norm(c);return c.length===11?c.slice(0,3)+'-'+c.slice(3,7)+'-'+c.slice(7):c}
+  function fdate(d){if(!d)return 'umrbod';var x=new Date(d);return pad(x.getDate())+'.'+pad(x.getMonth()+1)+'.'+x.getFullYear()+' gacha'}
+  var device=ls('qurilma');
+  if(!device){device=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());ls('qurilma',device)}
+  function label(){var u=navigator.userAgent;return (/iPhone|iPad/.test(u)?'iOS':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Qurilma')+' · '+(/Edg\//.test(u)?'Edge':/Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':/Firefox\//.test(u)?'Firefox':'brauzer')}
+  function api(body){
+    return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json()}).catch(function(){return {ok:false,error:'tarmoq'}});
+  }
+  var ERR={
+    kod_xato:'Kod noto‘g‘ri yoki o‘chirilgan. Kitobdagi kodni qayta tekshiring.',
+    muddat_tugadi:'Kodning amal qilish muddati tugagan.',
+    qurilma_limit:'Bu kod allaqachon ruxsat etilgan miqdordagi qurilmada ishlatilgan.',
+    kop_urinish:'Juda ko‘p urinish bo‘ldi. Bir soatdan keyin qayta urinib ko‘ring.',
+    tarmoq:'Internetga ulanib bo‘lmadi. Aloqani tekshiring.',
+    malumot_toliq_emas:'Ism va telefon raqamini kiriting.'
+  };
+  function emsg(r){return ERR[r.error]||('Xatolik: '+(r.error||'nomaʼlum'))}
+
+  var VOICES={ayol:'👩 Ayol ovozi',erkak:'👨 Erkak ovozi'};
+  var vq=(location.search+location.hash).match(/(?:^|[?&#])v=(ayol|erkak)/);
+  var voice=vq?vq[1]:(VOICES[ls('ovoz')]?ls('ovoz'):'ayol');
+  var m=(location.search+location.hash).match(/\d+/);
+  var n=m?parseInt(m[0],10):0;
+  var les=L.filter(function(x){return x.n===n})[0];
+
+  function acctBar(info){
+    var c=ls('kod');
+    if(!c) return '';
+    return '<div class="acct"><span>Kod: <b>'+esc(fmt(c))+'</b>'+(info?' · '+esc(fdate(info.expires_at)):'')+'</span><button type="button" id="logout">Kodni almashtirish</button></div>';
+  }
+  function bindLogout(){
+    var b=document.getElementById('logout');
+    if(b) b.onclick=function(){if(confirm('Bu qurilmadan kodni o‘chiraymi?')){ls('kod',null);location.reload()}};
+  }
+
+  // ---------- ro'yxat ----------
+  if(!les){
+    var h='';
+    if(m) h+='<div class="err">'+esc(n)+'-dars topilmadi. Darslikda 1–40-darslar bor.</div>';
+    h+=acctBar()+'<div class="list">';
+    DATA.modules.forEach(function(md){
+      h+='<h2>'+md.roman+' modul. '+esc(md.name)+'</h2>';
+      L.filter(function(x){return x.module===md.roman}).forEach(function(x){
+        h+='<a href="?='+x.n+'"><span class="k">'+x.n+'</span><span><span class="z" lang="zh">'+esc(x.zh)+'</span><span class="u">'+esc(x.uz)+'</span></span></a>';
+      });
+    });
+    app.innerHTML=h+'</div>';
+    bindLogout();
+    return;
+  }
+
+  document.title=les.n+'-dars · '+les.uz;
+  var head='<div class="mod">'+les.module+' modul · '+esc(M[les.module])+'</div>'+
+    '<h1><span class="n">'+les.n+'-dars</span><span class="zh" lang="zh">'+esc(les.zh)+'</span></h1>'+
+    '<p class="uz">'+esc(les.uz)+'</p>';
+  var nav=(function(){
+    var p=L.filter(function(x){return x.n===les.n-1})[0], q=L.filter(function(x){return x.n===les.n+1})[0];
+    var s='<div class="pn">';
+    s+=p?'<a href="?='+p.n+'"><small>← Oldingi</small>'+p.n+'. '+esc(p.uz)+'</a>':'<span style="flex:1"></span>';
+    s+=q?'<a class="next" href="?='+q.n+'"><small>Keyingi →</small>'+q.n+'. '+esc(q.uz)+'</a>':'<span style="flex:1"></span>';
+    return s+'</div>';
+  })();
+
+  // ---------- kod kiritish / obuna so'rash ----------
+  function lockScreen(msg, mode){
+    var c=ls('kod')||'';
+    var h=head+'<div class="lock" id="lk">';
+    if(mode==='expired'){
+      h+='<h2>⏳ Muddat tugagan</h2><p>'+esc(msg)+' Obunani uzaytirish uchun to‘lov qiling va so‘rov qoldiring — kodingiz shu kodning o‘zida uzaytiriladi.</p>';
+    }else if(mode==='limit'){
+      h+='<h2>📱 Qurilmalar soni to‘lgan</h2><p>'+esc(msg)+' Eski qurilmani o‘chirish uchun quyidagi so‘rov orqali murojaat qiling.</p>';
+    }else{
+      h+='<h2>🔒 Audio va matn kod bilan ochiladi</h2><p>Kitobning ichki muqovasidagi kodni kiriting. Kod bir marta kiritiladi, keyin shu qurilma uni eslab qoladi.</p>'+
+        '<form id="cf"><input class="code" id="ci" placeholder="TUR-XXXX-XXXX" autocomplete="off" autocapitalize="characters" value="'+esc(fmt(c))+'" required>'+
+        '<button class="btn" id="cb">Ochish</button></form><div class="msg bad" id="cm">'+esc(msg||'')+'</div>'+
+        '<button type="button" class="btn ghost" id="showReq">Kodim yo‘q — obuna bo‘lish</button>';
+    }
+    h+='<div id="req"'+(mode?'':' hidden')+'><div class="pay" id="pay">To‘lov ma’lumotlari yuklanmoqda…</div>'+
+      '<form id="rf"><input id="rn" placeholder="Ism, familiya" required maxlength="100">'+
+      '<input id="rp" placeholder="Telefon raqam yoki Telegram" required maxlength="40">'+
+      '<input id="rc" placeholder="Kitob kodi (bo‘lsa)" maxlength="20" value="'+esc(fmt(c))+'">'+
+      '<textarea id="rx" rows="2" placeholder="Izoh: masalan, qaysi kartadan to‘ladingiz" maxlength="500"></textarea>'+
+      '<button class="btn" id="rb">So‘rov yuborish</button></form><div class="msg" id="rm"></div></div>';
+    h+='</div>'+nav;
+    app.innerHTML=h;
+    var showReq=document.getElementById('showReq'), req=document.getElementById('req');
+    function loadPay(){
+      api({a:'info'}).then(function(r){
+        var t=r&&r.ok?(r.pay_text||'')+(r.obuna_narx?'\n\nNarx: '+r.obuna_narx:'')+(r.contact?'\nAloqa: '+r.contact:''):'To‘lov ma’lumotini yuklab bo‘lmadi.';
+        document.getElementById('pay').textContent=t;
+      });
+    }
+    if(mode) loadPay();
+    if(showReq) showReq.onclick=function(){req.hidden=!req.hidden;if(!req.hidden)loadPay()};
+    var cf=document.getElementById('cf');
+    if(cf) cf.onsubmit=function(e){
+      e.preventDefault();
+      var v=norm(document.getElementById('ci').value);
+      if(v.length<6){document.getElementById('cm').textContent='Kodni to‘liq kiriting.';return}
+      document.getElementById('cb').disabled=true;document.getElementById('cb').textContent='Tekshirilmoqda…';
+      ls('kod',v); load();
+    };
+    document.getElementById('rf').onsubmit=function(e){
+      e.preventDefault();
+      var rb=document.getElementById('rb'), rm=document.getElementById('rm');
+      rb.disabled=true;
+      api({a:'request',name:document.getElementById('rn').value,phone:document.getElementById('rp').value,
+           code:document.getElementById('rc').value,plan:mode==='expired'?'uzaytirish':mode==='limit'?'qurilma':'yangi',
+           comment:document.getElementById('rx').value}).then(function(r){
+        rb.disabled=false;
+        if(r.ok){rm.className='msg good';rm.textContent='So‘rovingiz yuborildi. Tasdiqlangach, kodingiz faollashadi.';document.getElementById('rf').reset()}
+        else{rm.className='msg bad';rm.textContent=emsg(r)}
+      });
+    };
+  }
+
+  // ---------- dars ----------
+  var state=null, refreshing=false;
+  function load(){
+    var c=ls('kod');
+    if(!c){lockScreen();return}
+    if(!state) app.innerHTML=head+'<div class="loading">Yuklanmoqda…</div>';
+    api({a:'open',code:c,device:device,label:label(),lesson:les.n}).then(function(r){
+      if(!r.ok){
+        if(r.error==='kod_xato'){ls('kod',null);lockScreen(emsg(r))}
+        else if(r.error==='muddat_tugadi') lockScreen(emsg(r)+' ('+fdate(r.expires_at).replace(' gacha','')+')','expired');
+        else if(r.error==='qurilma_limit') lockScreen('Bu kod '+r.max+' ta qurilmada ishlatilgan.','limit');
+        else lockScreen(emsg(r));
+        return;
+      }
+      if(state){state.urls=r.urls;return}
+      state=r; render();
+    });
+  }
+
+  function render(){
+    var t=state.texts, tracks=[['vocab','Yangi so‘zlar'],['dialog','Dialog']];
+    if(t.text) tracks.push(['text',les.m3]);
+    if(t.text_A) tracks.push(['text_A','Gid matni A']);
+    if(t.text_B) tracks.push(['text_B','Gid matni B']);
+    function body(key,lines){
+      lines=lines||[];
+      if(key==='vocab'){
+        var w=lines.join('').split('。').filter(function(s){return s.trim()});
+        return '<div class="words">'+w.map(function(s){return '<span lang="zh">'+esc(s)+'</span>'}).join('')+'</div>';
+      }
+      if(key==='dialog') return '<div class="dl">'+lines.map(function(s,i){return '<p><span class="i">'+(i+1)+'</span><span lang="zh">'+esc(s)+'</span></p>'}).join('')+'</div>';
+      return lines.map(function(s){return '<p lang="zh">'+esc(s)+'</p>'}).join('');
+    }
+    function src(k){return (state.urls[voice]||{})[k]||''}
+
+    var h=acctBar(state)+'<div class="voice"><span class="lbl">Ovozni tanlang:</span><div class="seg" role="group" aria-label="Ovoz">';
+    for(var k in VOICES) h+='<button type="button" data-v="'+k+'" aria-pressed="'+(k===voice)+'">'+VOICES[k]+'</button>';
+    h+='</div><div class="ctl">'+
+      '<span class="lbl">🐢 Tezlik</span><div class="row"><button type="button" class="pm" data-d="-0.05" aria-label="Sekinroq">−</button><input id="rate" type="range" min="0.1" max="2" step="0.05" aria-label="Tezlik"><button type="button" class="pm" data-d="0.05" aria-label="Tezroq">+</button></div><output id="rateOut"></output>'+
+      '<div class="pre">'+[0.5,0.6,0.7,0.8,0.9,1,1.25,1.5].map(function(r){return '<button type="button" data-r="'+r+'">'+r+'×</button>'}).join('')+'</div>'+
+      '<span class="lbl">🔊 Balandlik</span><div class="row"><input id="vol" type="range" min="0" max="200" step="5" aria-label="Ovoz balandligi"></div><output id="volOut"></output>'+
+      '</div></div>'+head;
+    tracks.forEach(function(tr){
+      h+='<div class="track" data-k="'+tr[0]+'"><div class="track-label">'+esc(tr[1])+'</div>'+
+        '<audio controls preload="metadata" controlslist="nodownload" crossorigin="anonymous" src="'+esc(src(tr[0]))+'"></audio>'+
+        '<div class="missing" hidden>Audio yuklanmadi. Sahifani yangilang.</div>'+
+        '<div class="tx">'+body(tr[0],t[tr[0]])+'</div>'+
+        '<button type="button" class="tg">Matnni yashirish</button></div>';
+    });
+    app.innerHTML=h+nav;
+    bindLogout();
+
+    var boxes=app.querySelectorAll('.track'), auds=app.querySelectorAll('audio');
+    // havola muddati (3 soat) o'tib ketsa — yangisini olib, joyidan davom ettiramiz
+    function refresh(a){
+      if(refreshing) return; refreshing=true;
+      var pos=a.currentTime, was=!a.paused;
+      api({a:'open',code:ls('kod'),device:device,label:label(),lesson:les.n}).then(function(r){
+        refreshing=false;
+        if(!r.ok){load();return}
+        state.urls=r.urls;
+        boxes.forEach(function(box){var x=box.querySelector('audio');x.src=src(box.dataset.k);applyRate(x)});
+        a.addEventListener('loadedmetadata',function f(){a.removeEventListener('loadedmetadata',f);a.currentTime=pos;if(was)a.play().catch(function(){})});
+      });
+    }
+    boxes.forEach(function(box){
+      var a=box.querySelector('audio'), tries=0;
+      a.addEventListener('play',function(){auds.forEach(function(o){if(o!==a)o.pause()});applyRate(a);hookGain(a)});
+      a.addEventListener('error',function(){if(tries++<1)refresh(a);else box.querySelector('.missing').hidden=false});
+      a.addEventListener('loadedmetadata',function(){box.querySelector('.missing').hidden=true;applyRate(a)});
+      a.addEventListener('contextmenu',function(e){e.preventDefault()});
+      var tg=box.querySelector('.tg'), tx=box.querySelector('.tx');
+      tg.addEventListener('click',function(){tx.hidden=!tx.hidden;tg.textContent=tx.hidden?'Matnni ko‘rsatish':'Matnni yashirish'});
+    });
+
+    // ---- tezlik (0.10–2.00) va ovoz balandligi (0–200%) ----
+    function num(k,d,lo,hi){var v=parseFloat(ls(k));return v>=lo&&v<=hi?v:d}
+    var rate=num('tezlik',1,0.1,2), vol=num('ovozBalandligi',100,0,200);
+    var rateIn=document.getElementById('rate'), rateOut=document.getElementById('rateOut');
+    var volIn=document.getElementById('vol'), volOut=document.getElementById('volOut');
+    function applyRate(a){a.defaultPlaybackRate=rate;a.playbackRate=rate;a.preservesPitch=a.mozPreservesPitch=a.webkitPreservesPitch=true}
+    function setRate(r){
+      rate=Math.round(Math.min(2,Math.max(0.1,r))*100)/100;
+      rateIn.value=rate; rateOut.textContent=rate.toFixed(2)+'×';
+      app.querySelectorAll('.pre button').forEach(function(b){b.setAttribute('aria-pressed',parseFloat(b.dataset.r)===rate)});
+      auds.forEach(applyRate); ls('tezlik',rate);
+    }
+    var ctx=null;
+    function hookGain(a){
+      if(a._g||(vol<=100&&!ctx)) return;
+      try{
+        ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+        if(ctx.state==='suspended') ctx.resume();
+        var g=ctx.createGain(); ctx.createMediaElementSource(a).connect(g); g.connect(ctx.destination);
+        a._g=g; a.volume=1; g.gain.value=vol/100;
+      }catch(e){}
+    }
+    function setVol(v){
+      vol=Math.min(200,Math.max(0,v)); volIn.value=vol; volOut.textContent=vol+'%';
+      auds.forEach(function(a){
+        if(vol>100) hookGain(a);
+        if(a._g){a._g.gain.value=vol/100;a.volume=1}else{a.volume=Math.min(1,vol/100)}
+      });
+      ls('ovozBalandligi',vol);
+    }
+    rateIn.addEventListener('input',function(){setRate(parseFloat(rateIn.value))});
+    app.querySelectorAll('.pm').forEach(function(b){b.addEventListener('click',function(){setRate(rate+parseFloat(b.dataset.d))})});
+    app.querySelectorAll('.pre button').forEach(function(b){b.addEventListener('click',function(){setRate(parseFloat(b.dataset.r))})});
+    volIn.addEventListener('input',function(){setVol(parseInt(volIn.value,10))});
+    setRate(rate); setVol(vol);
+
+    app.querySelectorAll('.seg button').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(b.dataset.v===voice) return;
+        voice=b.dataset.v; ls('ovoz',voice);
+        app.querySelectorAll('.seg button').forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+        boxes.forEach(function(box){
+          var a=box.querySelector('audio'), playing=!a.paused;
+          a.src=src(box.dataset.k); a.load(); applyRate(a);
+          if(playing) a.play().catch(function(){});
+        });
+      });
+    });
+  }
+  load();
+})();
+
+</script>
+</body>
+</html>
